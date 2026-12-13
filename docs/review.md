@@ -1,0 +1,9 @@
+# Review and validation notes
+
+This package includes adapted code and non-executable sanitized copies of supplied material for comparison. The supplied `Readme(4).md` is superseded by the main README; the two identical Kafka policy copies are represented once. The four empty IAM role templates (MSK, Firehose, EMR execution, Step Functions) and the Windows `.lnk` shortcut were excluded. IAM role provisioning, MSK resource policy, EC2/network provisioning and EventBridge target input mapping must be completed in the deployment environment. The original EC2 template uses unrestricted SSH; do not deploy it as written. Reference templates contain placeholders, broad permissions and known syntax defects. They are not deployment-ready.
+
+The original `temp.py` contains a stray `=` and mixed field names; it is retained only as a text reference. The original Spark job is batch, uses inferred CSV schema and unstable generated keys. The adapted files are a new, explicit snapshot-based path, not a claim that the original files were successfully executed. The dbt models and SQL were normalized to the adapted fact grain. The historical screenshots are not proof of this package's execution.
+
+Validation performed: standard-library generator unit test, Python syntax compilation for adapted scripts, JSON parsing for active CloudFormation examples, YAML parsing where available, ZIP integrity. No AWS stack creation, live Kafka publishing, Spark job execution, Athena query, dbt execution or CloudFormation service validation has been performed. Complete these integration tests before describing this as a deployed implementation.
+
+Before public upload, confirm redistribution rights for training materials and review all references for identifying or sensitive data. No license is included for third-party content.

@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: taxi_source
+    database: awsdatacatalog
+    schema: "{{ env_var('RIDESTREAM_DATABASE', 'ridestream') }}"
+    tables:
+      - name: fact_trips
+      - name: dim_vendor
+      - name: dim_payment
+      - name: dim_location
+      - name: dim_date

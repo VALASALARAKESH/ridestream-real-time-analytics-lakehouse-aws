@@ -1,0 +1,4 @@
+kafka-python
+aws-msk-iam-sasl-signer-python
+requests
+pandas

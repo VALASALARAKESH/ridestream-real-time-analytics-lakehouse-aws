@@ -1,0 +1,9 @@
+version: 2
+models:
+  - name: revenue
+    description: Total revenue by vendor from the aggregate trip fact.
+    columns:
+      - name: vendor_id
+        tests: [not_null, unique]
+      - name: revenue
+        tests: [not_null]

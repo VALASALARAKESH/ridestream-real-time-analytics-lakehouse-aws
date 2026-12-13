@@ -1,0 +1,26 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Create a Kinesis Firehose Delivery Stream that reads from a Kinesis stream and writes to S3",
+  "Resources": {
+    "MyMSKBatchDeliveryStream": {
+      "Type": "AWS::KinesisFirehose::DeliveryStream",
+      "Properties": {
+        "DeliveryStreamName": "MSK_Batch",
+        "DeliveryStreamType": "KinesisStreamAsSource",
+        "KinesisStreamSourceConfiguration": {
+          "KinesisStreamARN": "arn:aws:kinesis:us-east-1:000000000000:stream/AQI_Stream",
+          "RoleARN": "arn:aws:iam::000000000000:role/service-role/YOUR_FIREHOSE_ROLE"
+        },
+        "S3DestinationConfiguration": {
+          "RoleARN": "arn:aws:iam::000000000000:role/service-role/YOUR_FIREHOSE_ROLE",
+          "BucketARN": "arn:aws:s3:::example-ridestream-bucket",
+          "Prefix": "input/",
+          "BufferingHints": {
+            "IntervalInSeconds": 300,
+            "SizeInMBs": 5
+          }
+        }
+      }
+    }
+  }
+}

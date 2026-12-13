@@ -1,0 +1,53 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "CrawlerRoleArn": {
+      "Type": "String",
+      "Description": ""
+    },
+    "BusinessUri": {
+      "Type": "String",
+      "Description": "One completed business snapshot root"
+    },
+    "DatabaseName": {
+      "Type": "String",
+      "Default": "ridestream"
+    }
+  },
+  "Resources": {
+    "Database": {
+      "Type": "AWS::Glue::Database",
+      "Properties": {
+        "CatalogId": {
+          "Ref": "AWS::AccountId"
+        },
+        "DatabaseInput": {
+          "Name": {
+            "Ref": "DatabaseName"
+          }
+        }
+      }
+    },
+    "Crawler": {
+      "Type": "AWS::Glue::Crawler",
+      "DependsOn": "Database",
+      "Properties": {
+        "Role": {
+          "Ref": "CrawlerRoleArn"
+        },
+        "DatabaseName": {
+          "Ref": "DatabaseName"
+        },
+        "Targets": {
+          "S3Targets": [
+            {
+              "Path": {
+                "Ref": "BusinessUri"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

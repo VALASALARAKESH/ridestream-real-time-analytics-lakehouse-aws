@@ -1,0 +1,53 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "GlueRoleArn": {
+      "Type": "String",
+      "Description": ""
+    },
+    "ScriptUri": {
+      "Type": "String",
+      "Description": ""
+    },
+    "RawUri": {
+      "Type": "String",
+      "Description": ""
+    },
+    "RefinedUri": {
+      "Type": "String",
+      "Description": "Unique snapshot run prefix; change each run"
+    }
+  },
+  "Resources": {
+    "Job": {
+      "Type": "AWS::Glue::Job",
+      "Properties": {
+        "Role": {
+          "Ref": "GlueRoleArn"
+        },
+        "Command": {
+          "Name": "glueetl",
+          "ScriptLocation": {
+            "Ref": "ScriptUri"
+          },
+          "PythonVersion": "3"
+        },
+        "DefaultArguments": {
+          "--input_path": {
+            "Ref": "RawUri"
+          },
+          "--output_path": {
+            "Ref": "RefinedUri"
+          },
+          "--job-bookmark-option": "job-bookmark-disable"
+        },
+        "GlueVersion": "4.0",
+        "WorkerType": "G.1X",
+        "NumberOfWorkers": 2,
+        "ExecutionProperty": {
+          "MaxConcurrentRuns": 1
+        }
+      }
+    }
+  }
+}

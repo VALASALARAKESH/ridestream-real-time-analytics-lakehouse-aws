@@ -1,0 +1,15 @@
+version: 0.2
+phases:
+  build:
+    commands:
+      - python -m unittest discover -s tests -v
+      - python -m compileall -q src orchestration
+      - python scripts/validate_templates.py
+artifacts:
+  files:
+    - 'src/**/*'
+    - 'infrastructure/**/*'
+    - 'orchestration/**/*'
+    - 'dbt/**/*'
+    - 'sql/**/*'
+    - requirements.txt

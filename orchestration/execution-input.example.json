@@ -1,0 +1,4 @@
+{
+  "input_path": "s3://REPLACE_WITH_BUCKET/Refined/run-001/trips/",
+  "output_path": "s3://REPLACE_WITH_BUCKET/Business/run-001/"
+}

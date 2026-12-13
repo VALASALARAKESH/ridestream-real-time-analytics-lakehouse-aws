@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.aws/
+*.pem
+*.key
+profiles.yml
+logs/
+target/
+data/

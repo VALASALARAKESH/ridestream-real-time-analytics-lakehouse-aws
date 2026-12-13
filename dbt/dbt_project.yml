@@ -1,0 +1,9 @@
+name: ridestream
+version: '1.0.0'
+config-version: 2
+profile: ridestream
+model-paths: ['models']
+test-paths: ['tests']
+models:
+  ridestream:
+    +materialized: view

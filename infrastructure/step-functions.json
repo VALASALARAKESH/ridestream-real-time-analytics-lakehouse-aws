@@ -1,0 +1,67 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "StateMachineRoleArn": {
+      "Type": "String",
+      "Description": ""
+    },
+    "EmrApplicationId": {
+      "Type": "String",
+      "Description": ""
+    },
+    "EmrExecutionRoleArn": {
+      "Type": "String",
+      "Description": ""
+    },
+    "SparkScriptUri": {
+      "Type": "String",
+      "Description": ""
+    }
+  },
+  "Resources": {
+    "Workflow": {
+      "Type": "AWS::StepFunctions::StateMachine",
+      "Properties": {
+        "RoleArn": {
+          "Ref": "StateMachineRoleArn"
+        },
+        "StateMachineType": "STANDARD",
+        "Definition": {
+          "StartAt": "RunSparkJob",
+          "States": {
+            "RunSparkJob": {
+              "Type": "Task",
+              "Resource": {
+                "Fn::Sub": "arn:${AWS::Partition}:states:::emr-serverless:startJobRun.sync"
+              },
+              "Parameters": {
+                "ApplicationId": {
+                  "Ref": "EmrApplicationId"
+                },
+                "ExecutionRoleArn": {
+                  "Ref": "EmrExecutionRoleArn"
+                },
+                "JobDriver": {
+                  "SparkSubmit": {
+                    "EntryPoint": {
+                      "Ref": "SparkScriptUri"
+                    },
+                    "EntryPointArguments.$": "States.Array('--input_path', $.input_path, '--output_path', $.output_path)"
+                  }
+                }
+              },
+              "End": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "StateMachineArn": {
+      "Value": {
+        "Ref": "Workflow"
+      }
+    }
+  }
+}

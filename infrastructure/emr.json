@@ -1,0 +1,28 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "ReleaseLabel": {
+      "Type": "String",
+      "Description": "Supported EMR Serverless release label in your region"
+    }
+  },
+  "Resources": {
+    "Application": {
+      "Type": "AWS::EMRServerless::Application",
+      "Properties": {
+        "Name": "ridestream",
+        "Type": "Spark",
+        "ReleaseLabel": {
+          "Ref": "ReleaseLabel"
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "ApplicationId": {
+      "Value": {
+        "Ref": "Application"
+      }
+    }
+  }
+}

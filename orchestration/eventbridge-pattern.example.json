@@ -1,0 +1,22 @@
+{
+  "source": [
+    "aws.s3"
+  ],
+  "detail-type": [
+    "Object Created"
+  ],
+  "detail": {
+    "bucket": {
+      "name": [
+        "REPLACE_WITH_BUCKET"
+      ]
+    },
+    "object": {
+      "key": [
+        {
+          "prefix": "control/refined-ready/"
+        }
+      ]
+    }
+  }
+}

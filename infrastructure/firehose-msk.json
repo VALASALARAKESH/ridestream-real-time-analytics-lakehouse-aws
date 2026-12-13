@@ -1,0 +1,58 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "ClusterArn": {
+      "Type": "String",
+      "Description": ""
+    },
+    "TopicName": {
+      "Type": "String",
+      "Default": "ride-stream"
+    },
+    "FirehoseRoleArn": {
+      "Type": "String",
+      "Description": "Preconfigured Firehose role ARN; MSK cluster policy required"
+    },
+    "BucketArn": {
+      "Type": "String",
+      "Description": ""
+    }
+  },
+  "Resources": {
+    "Delivery": {
+      "Type": "AWS::KinesisFirehose::DeliveryStream",
+      "Properties": {
+        "DeliveryStreamType": "MSKAsSource",
+        "MSKSourceConfiguration": {
+          "MSKClusterARN": {
+            "Ref": "ClusterArn"
+          },
+          "TopicName": {
+            "Ref": "TopicName"
+          },
+          "AuthenticationConfiguration": {
+            "Connectivity": "PRIVATE",
+            "RoleARN": {
+              "Ref": "FirehoseRoleArn"
+            }
+          }
+        },
+        "ExtendedS3DestinationConfiguration": {
+          "RoleARN": {
+            "Ref": "FirehoseRoleArn"
+          },
+          "BucketARN": {
+            "Ref": "BucketArn"
+          },
+          "Prefix": "Raw/!{timestamp:yyyy/MM/dd/HH}/",
+          "ErrorOutputPrefix": "errors/!{firehose:error-output-type}/",
+          "BufferingHints": {
+            "IntervalInSeconds": 300,
+            "SizeInMBs": 5
+          },
+          "CompressionFormat": "UNCOMPRESSED"
+        }
+      }
+    }
+  }
+}
